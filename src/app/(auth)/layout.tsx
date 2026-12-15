@@ -1,6 +1,22 @@
+import type { Metadata } from "next";
 import { LEGAL_NAME } from "@/lib/brand";
 import Link from "next/link";
 import { Logo } from "@/components/shared/logo";
+
+/**
+ * Keeps sign-in, registration and token-bearing links out of search results.
+ *
+ * <p>
+ * This is the directive that actually removes a URL from the index;
+ * <code>robots.txt</code> only stops the fetch, and a URL blocked there can
+ * still be listed if anything links to it. The reset-password and verify-email
+ * routes matter most: they carry single-use tokens in the query string, and an
+ * indexed one would publish a live credential.
+ * </p>
+ */
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default function AuthLayout({
   children,

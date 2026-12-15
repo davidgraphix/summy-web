@@ -14,13 +14,41 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description =
       p.seo.metaDescription?.trim() || p.shortDescription?.slice(0, 160) || `Buy ${p.name} on ${BRAND_NAME}`;
     const image = p.images.find((i) => i.isFeatured)?.secureUrl ?? p.images[0]?.secureUrl;
+
+    // Built from the slug that was requested, not from anything the API
+    // returns, so the canonical always matches the URL actually being served.
+    const path = `/products/${encodeURIComponent(slug)}`;
+
     return {
       title,
       description,
-      openGraph: { title, description, images: image ? [image] : [] },
+
+      // Resolved against metadataBase into an absolute URL. Without this the
+      // same product is indexable on every host that serves the app.
+      alternates: { canonical: path },
+
+      openGraph: {
+        title,
+        description,
+        images: image ? [image] : [],
+        url: path,
+        type: "website",
+      },
     };
   } catch {
-    return { title: "Product" };
+    // A product that cannot be loaded must not be advertised to a crawler. The
+    // page itself still renders its own not-found state; this only stops a
+    // failed lookup being indexed as a real, empty product page.
+    //
+    // The canonical is restated rather than left to inherit: without it this
+    // page picks up the storefront layout's "/" and claims to be a duplicate of
+    // the home page. A lookup can fail because the API is briefly unreachable,
+    // so this path is reached for products that genuinely exist.
+    return {
+      title: "Product",
+      robots: { index: false, follow: true },
+      alternates: { canonical: `/products/${encodeURIComponent(slug)}` },
+    };
   }
 }
 

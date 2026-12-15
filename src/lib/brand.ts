@@ -29,17 +29,25 @@ export const LEGAL_NAME = "Mega Dealers Global Limited";
 export const BRAND_TAGLINE = "Shop electronics & appliances in Nigeria";
 
 /**
- * Public site origin, e.g. `https://example.com`, without a trailing slash.
+ * The canonical public origin, without a trailing slash.
  *
  * <p>
- * Deliberately empty by default rather than carrying a guessed domain: the new
- * domain has not been purchased yet, and a hardcoded wrong one would silently
- * produce broken canonical URLs and SEO previews. Set
- * <code>NEXT_PUBLIC_SITE_URL</code> once the domain exists. Callers must handle
- * the empty case.
+ * This was deliberately empty while the new domain was pending, because a
+ * guessed hostname would have produced silently wrong canonical and Open Graph
+ * URLs. The domain now exists and is confirmed, so it is the default: canonical
+ * tags are not something that should quietly stop working because an
+ * environment variable was missed on one deployment, and an absent canonical is
+ * what currently lets a second domain serve an indexable duplicate of the whole
+ * catalogue.
+ * </p>
+ *
+ * <p>
+ * <code>NEXT_PUBLIC_SITE_URL</code> still overrides it, which is what preview
+ * deployments and local development set.
  * </p>
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.megadealers.store")
+  .replace(/\/$/, "");
 
 /**
  * Host shown in the admin product form's SEO preview.
