@@ -11,7 +11,30 @@ import { useAuthStore } from "@/features/auth/auth-store";
 import { useWishlistMutations } from "@/features/wishlist/wishlist-hooks";
 import type { ProductSummary } from "@/types/models";
 
-export function ProductCard({ product, wished }: { product: ProductSummary; wished?: boolean }) {
+/**
+ * @param priority
+ *   Marks this card's image as one the browser should fetch immediately rather
+ *   than lazily. Only the cards in the first visible row should set it.
+ *
+ *   <p>
+ *   Next lazy-loads every <code>next/image</code> by default, which is right for
+ *   a long grid but wrong for the row that is already on screen: those images
+ *   are what the Largest Contentful Paint measures, and lazy-loading them puts
+ *   their request behind the lazy-loading machinery instead of starting it with
+ *   the rest of the page. Marking more than the first row defeats the point —
+ *   the browser would race every image at once and the ones that matter would
+ *   arrive no sooner.
+ *   </p>
+ */
+export function ProductCard({
+  product,
+  wished,
+  priority = false,
+}: {
+  product: ProductSummary;
+  wished?: boolean;
+  priority?: boolean;
+}) {
   const cart = useCart();
   const isAuth = useAuthStore((s) => s.isAuthenticated);
   const wishlist = useWishlistMutations();
@@ -29,6 +52,11 @@ export function ProductCard({ product, wished }: { product: ProductSummary; wish
       <Link href={`/products/${product.slug}`} className="relative block aspect-square overflow-hidden bg-muted">
         {img ? (
           <Image src={img} alt={product.name} fill sizes="(max-width:768px) 50vw, 25vw"
+            priority={priority}
+            // Lazy for everything below the first row. Stated explicitly rather
+            // than left to the default so the pairing with `priority` is visible:
+            // Next rejects `loading="lazy"` together with `priority`.
+            loading={priority ? undefined : "lazy"}
             className="object-cover transition-transform duration-300 group-hover:scale-105" />
         ) : (
           <span className="absolute inset-0 grid place-items-center text-muted-foreground/40"><Package size={54} strokeWidth={1.2} /></span>

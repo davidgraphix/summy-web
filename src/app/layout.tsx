@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { InstallApp } from "@/components/shared/install-app";
-// @ts-expect-error Next.js resolves global CSS imports at build time.
 import "./globals.css";
 import { Providers } from "./providers";
 import { BRAND_NAME, BRAND_TAGLINE, LEGAL_NAME, SITE_URL } from "@/lib/brand";
