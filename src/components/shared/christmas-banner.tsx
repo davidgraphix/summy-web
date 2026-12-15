@@ -27,7 +27,7 @@ export function ChristmasBanner() {
 
   useEffect(() => {
     if (paused) return;
-    const id = setInterval(() => setIndex((i) => (i + 1) % slides.length), 4500);
+    const id = setInterval(() => setIndex((i) => (i + 1) % slides.length), 2500);
     return () => clearInterval(id);
   }, [paused, index]);
 
@@ -131,7 +131,7 @@ const css = `
 .xb-bulb { animation: xb-twinkle 1.4s ease-in-out infinite; box-shadow: 0 0 8px 2px currentColor; }
 .xb-flake { animation: xb-fall linear infinite; }
 .xb-gift { animation: xb-swing 2.5s ease-in-out infinite; }
-.xb-slide { animation: xb-in .6s ease-out; }
+.xb-slide { animation: xb-in .4s ease-out; }
 .xb-shine::after { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; left: -40%; transform: skewX(-20deg); background: rgba(255,255,255,.7); animation: xb-shine 3s ease-in-out infinite; }
 @keyframes xb-twinkle { 50% { opacity: .3; } }
 @keyframes xb-fall { from { transform: translateY(-10%); } to { transform: translateY(105%); } }
